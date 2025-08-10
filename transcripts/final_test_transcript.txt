@@ -1,0 +1,6 @@
+Transcript for: final_test.wav
+Generated on: 2025-08-09 03:23:33
+Model: Whisper
+--------------------------------------------------
+
+Like rebuild LLO
