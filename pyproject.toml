@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rsg-grasp"
+version = "0.0.1"
+description = "Relation-aware, executable task hierarchies on an open-vocabulary 3D scene graph, grounded to 6-DoF grasps."
+readme = "README.md"
+requires-python = ">=3.11,<3.12"
+license = { file = "LICENSE" }
+authors = [{ name = "JRay" }]
+keywords = ["robotics", "grasping", "scene-graph", "language-grounding", "manipulation"]
+
+# Core deps only. Heavy/optional backends live in requirements/*.txt and the
+# extras below, so the toy pipeline installs fast and stays importable.
+dependencies = [
+    "numpy>=1.24,<2.0",
+    "scipy>=1.10",
+    "pyyaml>=6.0",
+    "opencv-python>=4.8",
+    "open3d>=0.18",
+    "rerun-sdk>=0.16",
+    "gradio>=4.0",
+    "tqdm>=4.66",
+    "anthropic>=0.40",        # LLM task decomposition (hierarchy/decompose.py)
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.6", "mypy>=1.10"]
+
+[project.scripts]
+rsg-demo = "rsg_grasp.demo.app:main"
+rsg-ablation = "rsg_grasp.eval.run_ablation:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

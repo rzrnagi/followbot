@@ -1,0 +1,25 @@
+# Grasp + perception backends (P1+). Heavy; install only when you reach the phase.
+# Install AFTER base, into the same .venv.
+#
+# Torch is pinned to the CUDA 12.8 build that matches this machine's driver (590)
+# and the existing Isaac env. Install torch first, then the rest:
+#   pip install torch==2.7.0 torchvision==0.22.0 --index-url https://download.pytorch.org/whl/cu128
+torch==2.7.0
+torchvision==0.22.0
+
+# --- Contact-GraspNet (primary, fully open) ---
+# Use the maintained PyTorch port; install from source (not on PyPI):
+#   git clone https://github.com/elchun/contact_graspnet_pytorch  data/third_party/contact_graspnet_pytorch
+#   pip install -e data/third_party/contact_graspnet_pytorch
+# Its own deps:
+trimesh>=4.0
+pyrender>=0.1.45
+
+# --- ConceptGraphs backbone ---
+# Open-vocab detector/segmenter stack. Install from source per upstream instructions:
+#   https://github.com/concept-graphs/concept-graphs
+# (pulls in an open-vocab detector + CLIP; see docs/SETUP.md)
+
+# --- AnyGrasp (OPTIONAL, NON-FREE) ---
+# Requires registering for an SDK license key. Not installed by default.
+#   https://github.com/graspnet/anygrasp_sdk

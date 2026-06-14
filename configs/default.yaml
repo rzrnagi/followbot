@@ -1,0 +1,48 @@
+# RSG-Grasp default configuration. Override per-run with --config or CLI flags.
+
+perception:
+  backend: conceptgraphs        # conceptgraphs | toy
+  device: cuda
+  # ConceptGraphs is heavy/offline; use a lightweight few-view subset for tabletop.
+  max_views: 4
+
+relations:
+  # Thresholds for geometry-verified spatial relations (metres). See perception/relations.py.
+  near_dist: 0.25               # centroids within this distance => "near"
+  on_vertical_gap: 0.05         # max vertical gap to count as "on" (supported)
+  on_xy_overlap: 0.3            # min normalised xy-bbox overlap for "on"
+  left_right_axis: 0            # world axis index used for left/right (0=x)
+
+grounding:
+  # How strictly relation constraints filter candidates before grasp selection.
+  relation_required: true       # if false, fall back to label-only matching
+
+hierarchy:
+  enabled: false                # P3+. When false, the instruction is treated as a single subtask.
+  max_subtasks: 3               # cap to bound long-horizon compounding failure
+  llm:
+    provider: anthropic
+    model: claude-sonnet-4-6    # decomposition is simple; sonnet is the cost/quality sweet spot
+    # set ANTHROPIC_API_KEY in the environment (see .env.example)
+    temperature: 0.0
+
+grasp:
+  backend: contact_graspnet     # contact_graspnet | anygrasp | heuristic
+  checkpoint: checkpoints/contact_graspnet/  # (downloaded; git-ignored)
+  top_k: 5                      # keep top-k grasps, filter by executability
+  executability_filter: true    # P2. Reject grasps that fail reachability/collision checks.
+
+sim:
+  backend: libero               # libero | none
+  suite: libero_spatial         # libero_spatial | libero_object | libero_goal | libero_long
+  controller: OSC_POSE          # end-effector pose control (natural fit for a 6-DoF grasp)
+  max_steps: 600
+  render: false
+
+eval:
+  dataset: ocid_vlg             # ocid_vlg | graspnet1b
+  relational_subset_only: false
+
+viz:
+  backend: rerun                # rerun | open3d
+  show_relation_edges: true

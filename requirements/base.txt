@@ -1,0 +1,11 @@
+# Core runtime deps. Mirrors [project].dependencies in pyproject.toml.
+# Prefer `pip install -e .` (via `make setup`) over installing this directly.
+numpy>=1.24,<2.0
+scipy>=1.10
+pyyaml>=6.0
+opencv-python>=4.8
+open3d>=0.18
+rerun-sdk>=0.16
+gradio>=4.0
+tqdm>=4.66
+anthropic>=0.40

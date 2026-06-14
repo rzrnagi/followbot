@@ -1,0 +1,55 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+*.egg
+build/
+dist/
+.eggs/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# ---- Virtual environments ----
+.venv/
+venv/
+env/
+ENV/
+
+# ---- Project data & artifacts (large / regenerable) ----
+# Datasets are downloaded, never committed. See data/README.md.
+data/**
+!data/README.md
+!data/.gitkeep
+
+# Model checkpoints / weights
+checkpoints/
+weights/
+*.pth
+*.pt
+*.ckpt
+*.onnx
+
+# Run outputs: logs, renders, recordings, eval dumps
+outputs/
+runs/
+logs/
+*.mp4
+*.gif
+!docs/assets/*.gif
+*.rrd
+
+# ---- Secrets / local config ----
+.env
+.env.*
+!.env.example
+*.key
+
+# ---- OS / editor ----
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp

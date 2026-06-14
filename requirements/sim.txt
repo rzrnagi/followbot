@@ -1,0 +1,17 @@
+# Closed-loop simulation (P4). Install only when you reach the closed-loop phase.
+# LIBERO runs on robosuite + MuJoCo. These are version-fragile — keep them in the
+# dedicated .venv, NOT in the Isaac env.
+#
+# LIBERO is not reliably on PyPI; install from source:
+#   git clone https://github.com/Lifelong-Robot-Learning/LIBERO data/third_party/LIBERO
+#   pip install -e data/third_party/LIBERO
+#
+# LIBERO pulls these (pinned for compatibility with old robosuite):
+robosuite==1.4.1
+mujoco>=3.1,<3.2
+bddl>=1.0.1
+easydict
+thop
+#
+# Isaac Lab is the heavy alternative (already installed in /home/nagi/work/isacc/env_isaaclab).
+# We do NOT install it here — see docs/SETUP.md for when to use it instead.
